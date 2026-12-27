@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c55">
+  <meta name="description" content="One key each. Thirty seconds on the clock. Take your best rally home. Watch the Crosswind demo with English narration, chapters and a searchable transcript.">
+  <title>Crosswind · Watch the sky duel</title>
+  <link rel="icon" href="../mark.svg">
+  <style>
+
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{color:var(--ink);background:var(--page);font-size:16px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+a:focus-visible,input:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.shell{width:min(92%,1250px);margin:auto}
+header .shell,.brand,.actions,.cta,.intro,.meta,.downloads,.downloads a,.colophon,.credits,.facts,summary,.find,.tab,.chapter,.line,.playhead{display:flex;align-items:center}
+header .shell,.intro,.meta,summary,.find,.colophon{justify-content:space-between}
+header .shell{height:72px;gap:12px}
+.brand{gap:8px;line-height:1;white-space:nowrap}
+.brand img{width:36px;height:36px}
+.actions{gap:26px}
+.actions a,.downloads a{font-size:14px;font-weight:600}
+.cta{gap:16px;min-height:42px;padding:0 18px;white-space:nowrap}
+.cta svg,.downloads svg,.tab svg,.chapter svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.repo:hover,.colophon a:hover,.downloads a:hover{text-decoration:underline;text-underline-offset:4px}
+.intro{gap:24px;margin:29px 0 24px}
+h1{line-height:1.06;text-wrap:balance}
+.intro p{margin-top:10px;color:var(--muted);font-size:16px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(265px,25%,320px);gap:22px;align-items:stretch}
+.screen{aspect-ratio:16/9;overflow:hidden;background:#101c1c;align-self:center;min-width:0}
+video{display:block;width:100%;height:100%;object-fit:contain;scroll-margin-block:14px}
+.chapters{display:flex;flex-direction:column;min-width:0}
+.chapter{gap:15px;flex:1;padding:9px 0;line-height:1.3;font-weight:550;font-size:15px}
+.chapter span{flex:1}
+.chapter svg{opacity:0}
+.chapter:hover svg,.chapter[aria-current=true] svg{opacity:1}
+time,.clock,.find span{font:500 13px/1.25 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meta{gap:18px;margin:16px 0 20px;flex-wrap:wrap}
+.downloads{gap:22px}
+.downloads a,.tab{gap:7px}
+.meta p,.colophon{font-size:14px;color:var(--muted)}
+details{background:var(--paper)}
+summary{list-style:none;cursor:pointer;gap:12px;padding:15px 20px;font-size:17px;font-weight:650}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:400 23px/1 var(--mono)}
+details[open] summary:after{content:'−'}
+.find{padding:0 20px 14px;gap:12px}
+.find input{width:min(100%,380px);min-width:0;border:1px solid var(--edge);border-radius:5px;background:white;padding:8px 12px;font-size:16px}
+.find span{color:var(--muted)}
+.line{gap:24px;align-items:baseline;border-top:1px solid var(--edge);padding:13px 20px;line-height:1.5}
+.line[hidden]{display:none}
+.line span{flex:1}
+.line:hover,.line[aria-current=true]{background:var(--wash)}
+.line time{color:var(--accent)}
+.colophon{padding:19px 0 30px;gap:15px;flex-wrap:wrap}
+.credits{gap:20px;flex-wrap:wrap}
+.colophon a{font-weight:550;color:var(--accent)}
+.error{margin:12px auto;font-weight:600;color:#9d3120}
+@media(max-width:1060px) and (min-width:861px){
+ .stage{gap:14px;grid-template-columns:minmax(0,1fr) 248px}
+ .chapter{font-size:14px;padding:6px 0;gap:10px}
+ .intro{margin:24px 0 20px}
+}
+@media(max-width:860px){
+ .shell{width:min(92%,720px)}
+ header .shell{height:65px}
+ .intro{margin:24px 0 20px}
+ .stage{grid-template-columns:1fr;gap:17px}
+ .chapters{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+ .chapters h2{grid-column:1/-1}
+ .chapter{min-height:44px}
+ .intro p{font-size:15px}
+ .meta{gap:12px}
+}
+@media(max-width:650px){
+ header .shell{height:62px}
+ .brand img{width:30px;height:30px}
+ .actions{gap:12px}
+ .actions a{font-size:13px}
+ .cta{min-height:38px;padding-inline:12px;gap:7px}
+ .intro{display:block;margin:21px 0 17px}
+ .intro p{margin-top:8px}
+ .stage{gap:13px}
+ .chapters{display:flex}
+ .chapter{min-height:44px;padding-block:9px}
+ .downloads{gap:18px}
+ .downloads a{font-size:13px}
+ .meta{margin:14px 0}
+ .meta p,.colophon{font-size:13px}
+ summary,.line{padding:13px 14px}
+ .line{gap:14px;font-size:15px}
+ .find{padding:0 14px 14px}
+ .colophon{padding-bottom:25px;gap:10px}
+ .credits{gap:14px}
+}
+@media(max-width:450px){.repo{display:none}.credits{gap:13px}.brand{gap:5px}}
+
+
+:root{
+ --ink:#102c55;--page:#f8f7ef;--paper:#fffef9;--muted:#344e68;--edge:#cfdee0;--accent:#114ea8;
+ --blue:#1765ef;--gold:#ffd952;--coral:#fd6044;--wash:#dfedf8;--focus:#bc2110;
+ --mono:"SFMono-Regular",Consolas,monospace;
+ font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+}
+body{min-height:100svh;background:linear-gradient(164deg,#d8f6ff 0 35%,#eefbfc 35% 37%,var(--page) 37% 100%)}
+header{background:var(--paper);border-bottom:3px solid var(--ink)}
+.brand{font:1000 italic 24px/.96 "Avenir Next","Arial Black",Arial,sans-serif;letter-spacing:-1.4px}
+.cta{border:2px solid var(--ink);border-radius:8px;background:var(--gold);box-shadow:0 3px var(--ink);font-weight:800!important}
+.cta:hover{background:#ffe783;transform:translateY(1px);box-shadow:0 2px var(--ink)}
+h1{font-size:clamp(40px,4vw,59px);letter-spacing:-2.2px;font-weight:1000;font-style:italic;text-transform:uppercase}
+h1 em{color:#155cda}
+.facts{background:var(--ink);padding:4px;gap:5px;color:white;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);font-weight:900;font-style:italic;line-height:1}
+.facts b{display:flex;align-items:center;gap:15px;font-size:28px;padding:13px 19px 14px}
+.facts b:first-child{background:var(--blue);padding-left:34px;clip-path:polygon(1% 0,100% 0,90% 100%,17% 100%)}
+.facts b:last-child{background:var(--coral);padding-right:34px;clip-path:polygon(0 0,99% 0,83% 100%,10% 100%)}
+.facts small{font-size:13px}
+.facts span{color:var(--gold);font:800 italic 20px/1 "Avenir Next",Arial,sans-serif;text-align:center}
+.facts span small{display:block;font-size:11px;letter-spacing:1px;margin-top:5px}
+.screen{border:4px solid var(--ink);border-radius:14px;background:var(--ink);box-shadow:0 4px var(--ink)}
+.stage{gap:20px}
+.chapters{border:3px solid var(--ink);border-radius:14px;background:var(--ink);color:#fff;overflow:hidden;padding:7px 15px}
+.chapters h2{display:flex;justify-content:space-between;align-items:center;padding:12px 0 15px;font-size:18px;font-style:italic;text-transform:uppercase;font-weight:900;color:var(--gold)}
+.clock{color:#b7dfee;font-weight:650}
+.chapter{padding-inline:7px;gap:14px;border-top:1px solid #3a5677;font-weight:650}
+.chapter time{color:#b3d9f9}
+.chapter:hover,.chapter[aria-current=true]{color:var(--gold)}
+.chapter[aria-current=true] time{background:var(--gold);color:var(--ink);padding:4px 6px;margin:-4px -6px;border-radius:4px;font-weight:800}
+.meta{margin-top:21px}
+.tab{font-weight:800}
+details{border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+@media(max-width:1100px){.facts{display:none}}
+@media(max-width:860px){.chapters{padding:4px 13px 8px}.chapters h2{padding:8px 0 10px}}
+@media(max-width:650px){
+ h1{font-size:clamp(34px,9.4vw,48px);letter-spacing:-1.4px}
+ .brand{font-size:19px;letter-spacing:-1px}
+ .screen{border:3px solid var(--ink);border-radius:10px;box-shadow:0 2px var(--ink)}
+ .stage{gap:15px}
+ .chapter{min-height:45px}
+ .chapters h2{font-size:16px}
+ .meta{margin-top:16px}
+}
+@media(max-width:375px){.brand{font-size:16px}.brand img{width:23px}.cta{font-size:12px!important;padding-inline:8px}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <a class="brand" href="../"><img src="../mark.svg" alt="">CROSSWIND</a>
+      <nav class="actions" aria-label="Project">
+        <a class="repo" href="https://github.com/Dewforest/crosswind-duel">GitHub</a>
+        <a class="cta" href="../">Play Crosswind<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div><h1>Can you beat <em>nine hits?</em></h1><p>One key each. Thirty seconds on the clock. Take your best rally home.</p></div>
+      <div class="facts" aria-label="West 6, East 2. Best rally 9 hits."><b><small>WEST</small>6</b><span>9<small>HITS</small></span><b>2<small>EAST</small></b></div>
+    </div>
+    <div class="stage">
+      <div class="screen">
+        <video controls playsinline preload="metadata" poster="poster.jpg" width="1600" height="900"
+          aria-label="Crosswind demo with English narration and open captions" aria-describedby="credit"
+          src="Crosswind-narrated.mp4">
+          <a href="Crosswind-narrated.mp4">Download the video</a>
+        </video>
+      </div>
+      <nav class="chapters" aria-label="Play from a chapter">
+        <h2>Match chapters <span class="clock">1:24</span></h2>
+        <a class="chapter" href="#t=0" data-time="0" aria-current="true">
+          <time datetime="PT0S">00:00</time><span>One keyboard</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a class="chapter" href="#t=4.775" data-time="4.775">
+          <time datetime="PT4.775S">00:04</time><span>Time the return</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a class="chapter" href="#t=22.759" data-time="22.759">
+          <time datetime="PT22.759S">00:22</time><span>Inside the court</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a class="chapter" href="#t=36.754" data-time="36.754">
+          <time datetime="PT36.754S">00:36</time><span>The nine-hit rally</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a class="chapter" href="#t=47.57" data-time="47.57">
+          <time datetime="PT47.57S">00:47</time><span>Scan the replay</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a class="chapter" href="#t=60.845" data-time="60.845">
+          <time datetime="PT60.845S">01:00</time><span>Rebuild the score</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        <a class="chapter" href="#t=74.151" data-time="74.151">
+          <time datetime="PT74.151S">01:14</time><span>Start a cup</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </nav>
+    </div>
+    <p class="error" role="alert" hidden>Use the video controls to start playback or <a href="Crosswind-narrated.mp4" download>download the MP4</a>.</p>
+    <div class="meta">
+      <div class="downloads">
+        <a href="Crosswind-narrated.mp4" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download MP4</a>
+        <a href="Crosswind-narrated.en.srt" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>English SRT</a>
+      </div>
+      <p id="credit">Scripted key presses. Replay in a phone-sized browser. AI-generated English narration by OpenAI Sound.</p>
+    </div>
+    <details id="transcript">
+      <summary><span class="tab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10h4m3 0h3M7 14h10"/></svg>English transcript</span></summary>
+      <div class="find">
+        <input type="search" aria-label="Search the transcript" id="search" placeholder="Search the match…" autocomplete="off">
+        <span id="count" role="status">15 lines</span>
+      </div>
+      <nav aria-label="Play from a transcript line">
+        <a class="line" href="#t=0" data-time="0" aria-current="true">
+          <time datetime="PT0S">00:00</time><span>Two friends, one keyboard. You’ve got 30 seconds.</span></a>
+        <a class="line" href="#t=4.775" data-time="4.775">
+          <time datetime="PT4.775S">00:04</time><span>West taps A. East taps L. This demo uses scripted key presses.</span></a>
+        <a class="line" href="#t=10.858" data-time="10.858">
+          <time datetime="PT10.858S">00:10</time><span>Watch the stripes. Wait for gold, and the ball comes back faster.</span></a>
+        <a class="line" href="#t=16.966" data-time="16.966">
+          <time datetime="PT16.966S">00:16</time><span>Swing too early, though, and your paddle locks just long enough to miss.</span></a>
+        <a class="line" href="#t=22.759" data-time="22.759">
+          <time datetime="PT22.759S">00:22</time><span>A Kotlin engine checks the court 120 times a second.</span></a>
+        <a class="line" href="#t=29.159" data-time="29.159">
+          <time datetime="PT29.159S">00:29</time><span>When time runs out, the higher score wins.</span></a>
+        <a class="line" href="#t=32.515" data-time="32.515">
+          <time datetime="PT32.515S">00:32</time><span>If it’s tied, the next point decides it.</span></a>
+        <a class="line" href="#t=36.754" data-time="36.754">
+          <time datetime="PT36.754S">00:36</time><span>Six to two. Best rally? Nine hits.</span></a>
+        <a class="line" href="#t=40.696" data-time="40.696">
+          <time datetime="PT40.696S">00:40</time><span>Watch that rally again at half speed. Now, how do you take it home?</span></a>
+        <a class="line" href="#t=47.57" data-time="47.57">
+          <time datetime="PT47.57S">00:47</time><span>Scan the code. The link carries the starting seed and each button press.</span></a>
+        <a class="line" href="#t=53.938" data-time="53.938">
+          <time datetime="PT53.938S">00:53</time><span>On the right, a phone-sized browser opens the link from that very code.</span></a>
+        <a class="line" href="#t=60.845" data-time="60.845">
+          <time datetime="PT60.845S">01:00</time><span>The same engine plays those taps back, and works out the score from scratch.</span></a>
+        <a class="line" href="#t=68.108" data-time="68.108">
+          <time datetime="PT68.108S">01:08</time><span>Both screens agree. Six to two. No names or video in the link.</span></a>
+        <a class="line" href="#t=74.151" data-time="74.151">
+          <time datetime="PT74.151S">01:14</time><span>Got four players? Start a cup. The winners meet in the final.</span></a>
+        <a class="line" href="#t=79.496" data-time="79.496">
+          <time datetime="PT79.496S">01:19</time><span>That’s Crosswind. Grab a friend and try to beat nine hits.</span></a>
+      </nav>
+    </details>
+    <footer class="colophon">
+      <span>The QR link carries the starting seed and button presses. The receiving browser replays the match.</span>
+      <nav class="credits" aria-label="Recording sources">
+        <a href="../Crosswind.mp4">Original recording</a>
+        <a href="https://github.com/Dewforest/crosswind-duel">GitHub repository</a>
+      </nav>
+    </footer>
+  </main>
+  <script>
+
+const film = document.querySelector('video');
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('.cta, .brand')) link.href += 'index.html';
+  // Local files are already on disk. Chromium opens file URLs instead of downloading them.
+  for (const link of document.querySelectorAll('.downloads a')) {
+    link.removeAttribute('download');
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.title = 'Open the file from this folder';
+    link.lastChild.textContent = link.href.endsWith('.mp4') ? 'Open local MP4' : 'Open local SRT';
+  }
+}
+const chapters = [...document.querySelectorAll('.chapter')];
+const lines = [...document.querySelectorAll('.line')];
+const search = document.querySelector('#search');
+const error = document.querySelector('.error');
+let requested = null;
+
+function highlight(group, time) {
+  let active = group[0];
+  for (const link of group) {
+    if (Number(link.dataset.time) > time) break;
+    active = link;
+  }
+  for (const link of group) {
+    if (link === active) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+function sync() {
+  highlight(chapters, film.currentTime);
+  highlight(lines, film.currentTime);
+}
+function seek(seconds) {
+  if (!film.readyState) {
+    requested = seconds;
+    return;
+  }
+  film.currentTime = Math.min(seconds, film.duration);
+  sync();
+}
+function deepLink() {
+  const found = /^#t=(\d+(?:\.\d+)?)$/.exec(location.hash);
+  if (!found) return;
+  const target = Number(found[1]);
+  if (Number.isFinite(target) && Math.abs(film.currentTime-target) > 0.1) seek(target);
+}
+film.addEventListener('loadedmetadata', () => {
+  if (requested !== null) seek(requested);
+  else deepLink();
+});
+film.addEventListener('timeupdate', sync);
+film.addEventListener('seeked', sync);
+film.addEventListener('playing', () => {error.hidden = true;});
+film.addEventListener('error', () => {error.hidden = false;});
+window.addEventListener('hashchange', deepLink);
+for (const link of [...chapters, ...lines]) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    seek(Number(link.dataset.time));
+    const rect = film.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) film.scrollIntoView({block:'nearest'});
+    film.play().catch(reason => {
+      if (reason.name !== 'AbortError') error.hidden = false;
+    });
+  });
+}
+search.addEventListener('input', () => {
+  const query = search.value.trim().toLowerCase();
+  let hits = 0;
+  for (const line of lines) {
+    line.hidden = !line.textContent.toLowerCase().includes(query);
+    if (!line.hidden) hits++;
+  }
+  document.querySelector('#count').textContent = hits + (hits === 1 ? ' line' : ' lines');
+});
+sync();
+if (film.readyState) deepLink();
+if (film.error) error.hidden = false;
+  </script>
+</body>
+</html>

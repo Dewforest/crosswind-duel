@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:04,775
+Two friends, one keyboard. You’ve got 30
+seconds.
+
+2
+00:00:04,775 --> 00:00:10,858
+West taps A. East taps L. This demo uses
+scripted key presses.
+
+3
+00:00:10,858 --> 00:00:16,966
+Watch the stripes. Wait for gold, and the
+ball comes back faster.
+
+4
+00:00:16,966 --> 00:00:22,759
+Swing too early, though, and your paddle
+locks just long enough to miss.
+
+5
+00:00:22,759 --> 00:00:29,159
+A Kotlin engine checks the court 120 times
+a second.
+
+6
+00:00:29,159 --> 00:00:32,515
+When time runs out, the higher score wins.
+
+7
+00:00:32,515 --> 00:00:36,754
+If it’s tied, the next point decides it.
+
+8
+00:00:36,754 --> 00:00:40,696
+Six to two. Best rally? Nine hits.
+
+9
+00:00:40,696 --> 00:00:47,570
+Watch that rally again at half speed. Now,
+how do you take it home?
+
+10
+00:00:47,570 --> 00:00:53,938
+Scan the code. The link carries the
+starting seed and each button press.
+
+11
+00:00:53,938 --> 00:01:00,845
+On the right, a phone-sized browser opens
+the link from that very code.
+
+12
+00:01:00,845 --> 00:01:08,108
+The same engine plays those taps back, and
+works out the score from scratch.
+
+13
+00:01:08,108 --> 00:01:14,151
+Both screens agree. Six to two. No names or
+video in the link.
+
+14
+00:01:14,151 --> 00:01:19,496
+Got four players? Start a cup. The winners
+meet in the final.
+
+15
+00:01:19,496 --> 00:01:24,360
+That’s Crosswind. Grab a friend and try to
+beat nine hits.
