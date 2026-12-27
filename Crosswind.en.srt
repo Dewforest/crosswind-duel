@@ -1,0 +1,69 @@
+1
+00:00:00,000 --> 00:00:04,775
+Thirty seconds. Two players. One keyboard at
+an esports booth.
+
+2
+00:00:04,775 --> 00:00:10,858
+West plays A. East plays L. Watch the striped
+zones. These key presses are scripted.
+
+3
+00:00:10,858 --> 00:00:16,966
+A late hit in gold launches a faster return.
+Each rally builds speed.
+
+4
+00:00:16,966 --> 00:00:22,759
+Swing too early and your paddle locks for a
+fraction of a second.
+
+5
+00:00:22,759 --> 00:00:29,159
+Kotlin/JS runs the court at 120 ticks per
+second. Canvas draws the action.
+
+6
+00:00:29,159 --> 00:00:36,754
+The higher score wins. A tie at the buzzer
+means sudden death.
+
+7
+00:00:36,754 --> 00:00:40,696
+The scorecard keeps the best rally, gold hits
+and early swings.
+
+8
+00:00:40,696 --> 00:00:47,570
+Replay the best exchange at half speed, right
+on the court.
+
+9
+00:00:47,570 --> 00:00:53,938
+Scan this code. The link carries the seed and
+button presses for this very match.
+
+10
+00:00:53,938 --> 00:01:00,845
+On the right, a phone-sized browser opens the
+URL decoded from the actual QR.
+
+11
+00:01:00,845 --> 00:01:08,108
+The same Kotlin engine plays the inputs back
+and calculates the score again.
+
+12
+00:01:08,108 --> 00:01:14,151
+Both scorecards match. The link contains no
+names or video files.
+
+13
+00:01:14,151 --> 00:01:19,496
+Got a queue? Start a cup. Two winners advance
+to the final on this keyboard.
+
+14
+00:01:19,496 --> 00:01:24,310
+Play solo, bring a friend or host a cup at
+dewforest.github.io/crosswind-duel/

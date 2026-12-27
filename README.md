@@ -2,7 +2,7 @@
 
 **One button per player. Thirty seconds on the clock. Take your best rally home.**
 
-[Play the game](https://dewforest.github.io/crosswind-duel/) · [How we built it](AI_SHOWCASE.md) · [Playtest results](evidence/session.txt)
+[Play the game](https://dewforest.github.io/crosswind-duel/) · [Watch 84 seconds of gameplay](https://dewforest.github.io/crosswind-duel/Crosswind.mp4) · [How we built it](AI_SHOWCASE.md) · [Playtest results](evidence/session.txt)
 
 [![Crosswind on a laptop at the booth](evidence/lobby.png)](https://dewforest.github.io/crosswind-duel/)
 
@@ -17,6 +17,8 @@
 ![A player hits the ball back across the floating arena](evidence/rally.png)
 
 ## What travels in a replay
+
+[Open the rally in the demo](https://dewforest.github.io/crosswind-duel/#r1.0.ffsngi.2yo.yx.1qx.226.2cp.2mi.2vl.34i.3d5.3l6.3sp.4h9.5ap.5gu.5lu.5w9.662.6x6.78h.7j2.8au.8m1.8wi.969.9xd.a8m.aj1.bat). The public recording uses scripted keys and the normal game clock. The QR opens a second, phone-sized viewport. Both scorecards show 6–2 and a nine-hit rally. [English captions](Crosswind.en.srt)
 
 The link contains a version, opponent mode, seed, stop tick and button edges in its URL fragment. That fragment stays in the browser when it requests the page. The receiving device runs the same Kotlin simulation and computes the score again. The last six seconds leading to the best return play at half speed, followed by up to 70 ticks of follow-through. A shared match cannot set the receiving device's booth record.
 
