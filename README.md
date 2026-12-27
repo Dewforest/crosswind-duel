@@ -2,7 +2,7 @@
 
 **One button per player. Thirty seconds on the clock. Take your best rally home.**
 
-[Play the game](https://dewforest.github.io/crosswind-duel/) · [Watch 84 seconds of gameplay](https://dewforest.github.io/crosswind-duel/Crosswind.mp4) · [How we built it](AI_SHOWCASE.md) · [Playtest results](evidence/session.txt)
+[Play the game](https://dewforest.github.io/crosswind-duel/) · [Watch on YouTube](https://www.youtube.com/watch?v=CKaEP40yyyk) · [Download the 84-second demo](https://dewforest.github.io/crosswind-duel/Crosswind.mp4) · [How we built it](AI_SHOWCASE.md) · [Playtest results](evidence/session.txt)
 
 [![Crosswind on a laptop at the booth](evidence/lobby.png)](https://dewforest.github.io/crosswind-duel/)
 

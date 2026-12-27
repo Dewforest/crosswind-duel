@@ -2,7 +2,7 @@
 
 **Category 3 · Event Mini Game**
 
-[Live build](https://dewforest.github.io/crosswind-duel/) · [Gameplay video](https://dewforest.github.io/crosswind-duel/Crosswind.mp4) · [Rebuild the filmed rally](https://dewforest.github.io/crosswind-duel/#r1.0.ffsngi.2yo.yx.1qx.226.2cp.2mi.2vl.34i.3d5.3l6.3sp.4h9.5ap.5gu.5lu.5w9.662.6x6.78h.7j2.8au.8m1.8wi.969.9xd.a8m.aj1.bat) · [Source and MIT license](https://github.com/Dewforest/crosswind-duel) · [How we used JetBrains tools](https://github.com/Dewforest/crosswind-duel/blob/main/AI_SHOWCASE.md)
+[Live build](https://dewforest.github.io/crosswind-duel/) · [YouTube demo](https://www.youtube.com/watch?v=CKaEP40yyyk) · [Gameplay video](https://dewforest.github.io/crosswind-duel/Crosswind.mp4) · [Rebuild the filmed rally](https://dewforest.github.io/crosswind-duel/#r1.0.ffsngi.2yo.yx.1qx.226.2cp.2mi.2vl.34i.3d5.3l6.3sp.4h9.5ap.5gu.5lu.5w9.662.6x6.78h.7j2.8au.8m1.8wi.969.9xd.a8m.aj1.bat) · [Source and MIT license](https://github.com/Dewforest/crosswind-duel) · [How we used JetBrains tools](https://github.com/Dewforest/crosswind-duel/blob/main/AI_SHOWCASE.md)
 
 ## Inspiration
 
