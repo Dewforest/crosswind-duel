@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: opening countdown rejects all input
+ok 1 - opening countdown rejects all input
+  ---
+  duration_ms: 0.722875
+  type: 'test'
+  ...
+# Subtest: only the receiving side can return the ball
+ok 2 - only the receiving side can return the ball
+  ---
+  duration_ms: 0.472709
+  type: 'test'
+  ...
+# Subtest: an early press loses the next window and only one point is awarded
+ok 3 - an early press loses the next window and only one point is awarded
+  ---
+  duration_ms: 0.242708
+  type: 'test'
+  ...
+# Subtest: gold hit gives the recipient a 210 unit speed boost to defend
+ok 4 - gold hit gives the recipient a 210 unit speed boost to defend
+  ---
+  duration_ms: 0.215416
+  type: 'test'
+  ...
+# Subtest: no tie at full time, overtime is decided by the very next miss
+ok 5 - no tie at full time, overtime is decided by the very next miss
+  ---
+  duration_ms: 2.377708
+  type: 'test'
+  ...
+# Subtest: a lead ends the match at 30 s, irrespective of ball location
+ok 6 - a lead ends the match at 30 s, irrespective of ball location
+  ---
+  duration_ms: 1.599375
+  type: 'test'
+  ...
+# Subtest: east input never interferes with solo play
+ok 7 - east input never interferes with solo play
+  ---
+  duration_ms: 4.098459
+  type: 'test'
+  ...
+# Subtest: an input log reproduces the full trajectory and highlight after restart
+ok 8 - an input log reproduces the full trajectory and highlight after restart
+  ---
+  duration_ms: 7.883541
+  type: 'test'
+  ...
+# Subtest: every ball remains visible and crosses the scoring window, both modes and 256 seeds
+ok 9 - every ball remains visible and crosses the scoring window, both modes and 256 seeds
+  ---
+  duration_ms: 257.271
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 318.779834

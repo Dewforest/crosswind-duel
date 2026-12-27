@@ -1,0 +1,14 @@
+{
+  "name": "crosswind-duel",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/court.test.cjs",
+    "test:browser": "node test/browser.cjs"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "playwright": "1.58.2"
+  }
+}

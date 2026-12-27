@@ -1,0 +1,14 @@
+Duel ended WEST WINS! 10 : 0
+WEST / EAST
+11
+BEST RALLY
+0 : 0
+GUSTS
+0 : 0
+EARLY
+Decoded a replay link of length 122
+Fired a real touch event and finished solo on mobile
+Cup 1 TIDE WINS!
+Cup 2 RUSH WINS!
+Cup 3 TIDE TAKES IT!
+6 viewports, timer reset, tampered URL, replay identity, pause and cup progression OK

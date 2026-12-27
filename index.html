@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#112647" />
+    <title>Crosswind · One-button sky duel</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="court.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="word"><img src="mark.svg" alt="" /> CROSSWIND</div>
+        <section class="record" aria-label="Best rally">
+          <span>BOOTH RECORD</span><strong id="record">—</strong
+          ><span>HITS</span>
+        </section>
+        <nav aria-label="Settings">
+          <button id="audio" aria-pressed="false" aria-label="Sound effects">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 9h4l5-4v14l-5-4H4z" />
+              <path id="waves" d="m17 10 5 5m0-5-5 5" /></svg
+            ><span>Sound</span>
+          </button>
+          <button id="expand" aria-label="Toggle full screen">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <div class="rink">
+        <canvas
+          id="sky"
+          width="1200"
+          height="520"
+          aria-label="Sky court. Press A on the left or L on the right when the ball enters the striped area."
+        ></canvas>
+        <div id="intro" class="overlay">
+          <div class="kicker">
+            <span></span> 30 SECOND SKY DUEL <span></span>
+          </div>
+          <h1>CROSS<span>WIND</span></h1>
+          <p>One key each. Strike inside your stripes.</p>
+          <div class="options">
+            <button id="solo">VS CPU <b>↗</b></button
+            ><button id="duo">2 PLAYERS <b>↗</b></button
+            ><button id="cup">4P CUP <b>↗</b></button>
+          </div>
+        </div>
+        <div id="ready" class="overlay" hidden>
+          <div class="kicker" id="stage">Four-player cup</div>
+          <h2 id="matchup"></h2>
+          <div class="tree">
+            <span id="semi1"></span><span id="semi2"></span
+            ><span id="decider"></span>
+          </div>
+          <p>Pass the keys to the next pair. West uses A, East uses L.</p>
+          <div class="options">
+            <button id="playCup">PLAY MATCH</button
+            ><button id="cancelCup">EXIT CUP</button>
+          </div>
+        </div>
+        <div id="gameover" class="overlay" hidden>
+          <div id="banner" class="kicker">FINAL SCORE</div>
+          <h2 id="winner" aria-live="polite"></h2>
+          <div id="stats"></div>
+          <div class="options">
+            <button id="again">REMATCH</button
+            ><button id="replay">REPLAY</button
+            ><button id="share" hidden>TAKE IT HOME</button
+            ><button id="home">NEXT PAIR</button>
+          </div>
+          <div class="count" id="timeout"></div>
+        </div>
+        <div id="ticket" class="overlay" hidden>
+          <div class="kicker">POCKET REPLAY</div>
+          <img id="qr" alt="Scan to replay this rally on another device" />
+          <p>Scan for the best rally. No account needed.</p>
+          <div class="options">
+            <button id="copy">COPY LINK</button
+            ><button id="closeTicket">BACK TO SCORE</button>
+          </div>
+          <div id="qrTime" class="count"></div>
+        </div>
+        <div id="paused" class="overlay" hidden>
+          <div class="kicker">Time out</div>
+          <h2>PAUSED</h2>
+          <div class="options">
+            <button id="back">RESUME</button><button id="quit">END GAME</button>
+          </div>
+        </div>
+        <button id="skip" hidden>End replay ✕</button>
+      </div>
+      <section class="pads" aria-label="Controls">
+        <button id="west" class="pad" aria-label="West strike, A">
+          <kbd>A</kbd
+          ><span id="westLabel"
+            >WEST<small id="leftHint">Tap to strike</small></span
+          ><i>❯❯</i>
+        </button>
+        <div id="tips">
+          <strong>HIT THE GOLD</strong
+          ><span>Late hits send a faster return.</span>
+        </div>
+        <button id="pause" hidden>Ⅱ &nbsp; PAUSE</button>
+        <button id="east" class="pad" aria-label="East strike, L">
+          <kbd>L</kbd
+          ><span id="eastLabel"
+            >EAST<small id="rightHint">Tap to strike</small></span
+          ><i>❯❯</i>
+        </button>
+      </section>
+      <footer>
+        <span id="how"
+          >Wait for your side to light up. Swing early and you lose your
+          window.</span
+        ><span id="round">A + L &nbsp; / &nbsp; TOUCH</span>
+      </footer>
+    </main>
+    <script src="engine.js"></script>
+    <script src="draw.js"></script>
+    <script src="vendor/qrcode.js"></script>
+    <script src="ticket.js"></script>
+    <script src="match.js"></script>
+  </body>
+</html>
